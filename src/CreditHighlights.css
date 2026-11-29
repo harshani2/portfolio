@@ -1,0 +1,12 @@
+/* Editorial emphasis — scoped to the credit case study. */
+.cc .cc-highlight {
+    background-color: #fff49b;
+    color: #19212c;
+    font-weight: 500;
+    padding: 1px 3px;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+.cc .cc-emphasis { color: #5900e9; font-weight: 500; }
+.cc .cc-key-point { color: #19212c; font-weight: 600; }

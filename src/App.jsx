@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile, categories, projects, gallery } from './data/portfolio'
 import './App.css'
+import CreditCaseStudy from './CreditCaseStudy'
 import { Link, Route, Routes, useParams, useLocation, useNavigationType, useNavigate } from 'react-router-dom'
 
 const asset = path => path ? (/^https?:\/\//i.test(path) ? path : `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`) : ''
@@ -10,7 +11,52 @@ const readTab = () => {
 }
 
 function Cover({ project }) {
-  return project.cover ? <img className="project-cover" src={asset(project.cover)} alt={`${project.title} preview`} /> : <div className="project-cover placeholder" aria-label="Project cover coming soon"><div className="laptop"><div className="screen"><div className="screen-top"/><div className="screen-layout"><div/><section><i/><i/><i/><i/></section></div></div><div className="keyboard"/></div><span>PROJECT PREVIEW · COMING SOON</span></div>
+    const isCredit = project.id === 'digitized-credit';
+
+    return project.cover && !isCredit ? (
+        <img
+            className="project-cover"
+            src={asset(project.cover)}
+            alt={`${project.title} preview`}
+        />
+    ) : (
+        <div className="project-cover placeholder">
+            <div className="laptop">
+                <div className="screen">
+
+                    {isCredit ? (
+                        <img
+                            className="laptop-screen-image"
+                            src={asset('images/credit/dashboard.png')}
+                            alt="Credit Management Dashboard"
+                        />
+                    ) : (
+                        <>
+                            <div className="screen-top" />
+                            <div className="screen-layout">
+                                <div />
+                                <section>
+                                    <i />
+                                    <i />
+                                    <i />
+                                    <i />
+                                </section>
+                            </div>
+                        </>
+                    )}
+
+                </div>
+
+                <div className="keyboard" />
+            </div>
+
+            <span>
+                {isCredit
+                    ? 'CREDIT MANAGEMENT SYSTEM'
+                    : 'PROJECT PREVIEW · COMING SOON'}
+            </span>
+        </div>
+    );
 }
 
 function ProjectCard({ project }) {
@@ -140,7 +186,53 @@ function CaseStudyPage() {
   useEffect(() => {
     document.title = project ? `${project.title} | ${profile.name}` : `Project not found | ${profile.name}`
     return () => { document.title = `${profile.name} | Portfolio` }
-  }, [project])
+ }, [project]);
+
+if (project?.id === 'digitized-credit') {
+    return (
+        <div className="case-page cc-route">
+
+            <PortfolioHeader
+                casePage
+                backUrl={backUrl}
+            />
+
+            <main>
+                <div className="wrap cc-back-wrap">
+                    <Link
+                        className="case-back"
+                        to={backUrl}
+                        onClick={goBack}
+                    >
+                        ← Back to my work
+                    </Link>
+                </div>
+
+                <CreditCaseStudy
+                    prototypeUrl={project.prototypeUrl}
+                />
+
+                <div className="wrap cc-back-wrap">
+                    <Link
+                        className="case-back"
+                        to={backUrl}
+                        onClick={goBack}
+                    >
+                        ← Back to my work
+                    </Link>
+                </div>
+            </main>
+
+            <footer className="wrap">
+                <span>
+                    © {new Date().getFullYear()} {profile.name}
+                </span>
+                <Link to="/">Home ↑</Link>
+            </footer>
+
+        </div>
+    )
+}
   return <div className="case-page">
     <PortfolioHeader casePage backUrl={backUrl}/>
     <main>
