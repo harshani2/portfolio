@@ -125,3 +125,127 @@
     font-weight: 600;
 }
 
+/* Keep highlighted text consistent with paragraph text */
+
+.cc p .cc-highlight,
+.cc p .cc-emphasis,
+.cc p .cc-key-point {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    font-family: inherit !important;
+    display: inline !important;
+}
+
+/* Refined case study typography */
+
+.cc h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+}
+
+.cc h3 {
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.cc p {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.cc-section {
+    padding: 48px 0;
+}
+
+/* Refined case study image sizes */
+
+.cc-reading-content .cc-art {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    display: block;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.cc-reading-content .cc-split figure {
+    max-width: 720px;
+}
+
+/* Case study size overrides */
+
+.cc .cc-section h2 {
+    font-size: 30px !important;
+    line-height: 1.25 !important;
+    font-weight: 600;
+}
+
+.cc .cc-section h3 {
+    font-size: 20px !important;
+    line-height: 1.4 !important;
+}
+
+
+/* Editorial case study image proportions */
+
+.cc .cc-reading-content figure {
+    width: 100%;
+    max-width: 1000px !important;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.cc .cc-reading-content figure img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Desktop image sizing */
+
+@media (min-width: 901px) {
+    .cc .cc-reading-content figure {
+        width: min(100%, 55vw);
+    }
+}
+
+/* Mobile image sizing */
+
+@media (max-width: 900px) {
+    .cc .cc-reading-content figure {
+        width: 100%;
+    }
+}
+
+.cc .cc-section {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+}
+
+/* Increase space between sidebar and content */
+
+@media (min-width: 1100px) {
+    .cc-reading-layout {
+        grid-template-columns: 170px minmax(0, 1fr);
+        column-gap: 110px;
+    }
+}
+
+/* Reduce background ledger image size */
+
+.cc figure:has(img[src*="ledger-photo"]) {
+    width: 100%;
+    max-width: 480px !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+.cc img[src*="ledger-photo"] {
+    width: 100% !important;
+    max-width: 480px !important;
+    height: auto !important;
+}

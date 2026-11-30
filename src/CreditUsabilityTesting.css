@@ -1,0 +1,40 @@
+/* Scoped usability comparisons; existing case study layout is unchanged. */
+.cc-usability { width: min(100%, 1000px); }
+.cc-usability-overview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 32px 0; padding: 24px 0; border-block: 1px solid var(--cc-line); }
+.cc-usability-overview > div { display: flex; flex-direction: column; gap: 8px; }
+.cc-usability-overview strong { color: var(--cc-accent); font-size: clamp(30px,3vw,44px); font-weight: 500; line-height: 1; }
+.cc-usability-overview span { font-size: 14px; color: var(--cc-muted); }
+.cc-usability-iteration { margin-top: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--cc-line); }
+.cc-usability-kicker { font-size: 11px; letter-spacing: .12em; font-weight: 600; color: var(--cc-accent); margin-bottom: 12px; }
+.cc-compare-controls { display: flex; justify-content: center; margin: 26px 0 14px; }
+.cc-compare-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 5px; width: 190px; border: 1px solid #dfdce5; border-radius: 100px; background: #efedf2; }
+.cc .cc-compare-toggle button { appearance: none; border: 0; border-radius: 100px; background: transparent; color: #686472; line-height: 1.4; font-family: inherit; font-size: 11px; font-weight: 600; padding: 11px 12px; cursor: pointer; transition: background .2s, color .2s; }
+.cc .cc-compare-toggle button[aria-pressed="true"] { background: var(--cc-accent); color: white; }
+.cc-compare-toggle button:focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 3px; }
+.cc-compare-frame { display: grid; place-items: center; width: 100%; aspect-ratio: 16/9; padding: 7%; overflow: hidden; border: 1px solid #e1dfe5; border-radius: 16px; background: #f3f2f5; }
+.cc .cc-compare-frame img { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; max-height: 100%; object-fit: contain; margin: 0; animation: ccComparisonFade .22s ease; }
+.cc-compare-placeholder { display: grid; gap: 8px; text-align: center; color: var(--cc-muted); }
+.cc .cc-compare-caption { margin-top: 16px; font-size: 14px; min-height: 3.5em; }
+.cc-compare-caption strong { color: var(--cc-ink); }
+.cc-usability-decision { background: var(--cc-soft); border-left: 3px solid var(--cc-accent); border-radius: 0 10px 10px 0; padding: 16px 20px; margin-top: 20px; }
+.cc .cc-usability-decision p { margin: 0; font-size: 15px; color: var(--cc-ink); }
+.cc-usability-takeaway { padding-top: 32px; }
+@media(min-width:901px) { .cc-usability { width: min(100%,55vw,1000px); } }
+@media(max-width:600px) { .cc-compare-frame { padding: 4%; border-radius: 10px; } .cc-usability-iteration { margin-top: 28px; } .cc-usability-overview { gap: 12px; } }
+@keyframes ccComparisonFade { from { opacity: .35; } to { opacity: 1; } }
+@media(prefers-reduced-motion:reduce) { .cc .cc-compare-frame img { animation: none; } .cc-compare-toggle button { transition: none; } }
+
+/* Testing metrics and task completion */
+.cc-test-results { margin-top: 36px; }
+.cc-test-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 24px 0 12px; }
+.cc-test-metric { background: var(--cc-soft,#f7f4fc); border: 1px solid var(--cc-line,#e4deef); border-radius: 12px; padding: 24px; min-width: 0; }
+.cc .cc-test-metric > strong { display: block; font-size: clamp(30px,4vw,44px); line-height: 1.1; color: var(--cc-accent,#5900e9); font-weight: 500; letter-spacing: -.04em; margin-bottom: 12px; }
+.cc .cc-test-metric h4 { font-size: 16px; line-height: 1.4; margin: 0 0 6px; color: var(--cc-ink,#19212c); font-weight: 600; }
+.cc .cc-test-metric p { font-size: 13px; line-height: 1.5; margin: 0; }
+.cc .cc-test-note { font-size: 12px; line-height: 1.5; margin: 12px 0 32px; color: var(--cc-muted,#526074); }
+.cc-task-chart { border: 1px solid var(--cc-line,#e4deef); border-radius: 12px; padding: 24px; display: grid; gap: 20px; margin-top: 20px; }
+.cc-task-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+.cc-task-label strong { color: var(--cc-accent,#5900e9); font-variant-numeric: tabular-nums; }
+.cc-task-track { height: 8px; background: #eae3f6; border-radius: 100px; overflow: hidden; }
+.cc-task-track > div { height: 100%; background: var(--cc-accent,#5900e9); border-radius: inherit; }
+@media(max-width:600px) { .cc-test-metrics { gap: 10px; } .cc-test-metric { padding: 14px; } .cc-task-chart { padding: 16px; } }
