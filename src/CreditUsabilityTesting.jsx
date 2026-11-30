@@ -8,10 +8,17 @@ const iterations = [
   { id: 'history', title: 'Making transaction history easier to understand', intro: 'Staff need to distinguish credit purchases from repayments when reviewing a customer’s account.', before: 'The earlier history provided limited visual distinction between purchases and repayments.', after: 'Clearer transaction labels and visual distinctions between credit and payment amounts make the financial history easier to interpret.', decision: 'Make transaction types recognisable at a glance.' }
 ]
 
+const comparisonCallouts = {
+  payment: { viewBox: '0 0 1636 1498', box: { x: 605, y: 658, width: 905, height: 134, rx: 24 }, left: '92.30%', top: '48.40%', label: 'Added', description: 'Added payment shortcuts' },
+  dashboard: { viewBox: '0 0 2880 1800', box: { x: 2220, y: 850, width: 208, height: 505, rx: 24 }, left: '84.306%', top: '62.5%', label: 'Added', description: 'Added days overdue indicators' },
+  history: { viewBox: '0 0 2880 1800', box: { x: 1760, y: 638, width: 615, height: 695, rx: 24 }, left: '82.465%', top: '50.72%', label: 'Changed', description: 'Changed Credit and Payment columns' },
+}
+
 function Comparison({ item, index }) {
   const [active, setActive] = useState('before')
   const [missing, setMissing] = useState({})
   const filename = `${item.id}-${active}.png`
+  const callout = active === 'after' ? comparisonCallouts[item.id] : null
   return <article className="cc-usability-iteration">
     <div className="cc-usability-kicker">ITERATION / {String(index + 1).padStart(2, '0')}</div>
     <h3>{item.title}</h3>
@@ -22,7 +29,20 @@ function Comparison({ item, index }) {
       </div>
     </div>
     <div className="cc-compare-frame" data-comparison={item.id}>
-      {missing[active] ? <div className="cc-compare-placeholder"><strong>{active === 'before' ? 'Before' : 'After'} screenshot</strong><small>Add {filename}</small></div> : <img key={active} src={`${base}${filename}`} alt={`${item.title} — ${active} design`} loading="lazy" onError={() => setMissing(old => ({ ...old, [active]: true }))} />}
+      {missing[active] ? <div className="cc-compare-placeholder"><strong>{active === 'before' ? 'Before' : 'After'} screenshot</strong><small>Add {filename}</small></div> : (
+        <div className="cc-compare-image" style={callout ? { '--cc-callout-left': callout.left, '--cc-callout-top': callout.top } : undefined}>
+          <img key={active} src={`${base}${filename}`} alt={`${item.title} — ${active} design`} loading="lazy" onError={() => setMissing(old => ({ ...old, [active]: true }))} />
+          {callout && (
+            <>
+              <svg className="cc-compare-outline" viewBox={callout.viewBox} aria-hidden="true">
+                <rect {...callout.box} />
+              </svg>
+              <span className="cc-compare-arrow" aria-hidden="true" />
+              <div className="cc-compare-callout"><span className="cc-compare-dot" aria-hidden="true" /><span aria-label={callout.description}>{callout.label}</span></div>
+            </>
+          )}
+        </div>
+      )}
     </div>
     <p className="cc-compare-caption" aria-live="polite"><strong>{active === 'before' ? 'Before: ' : 'After: '}</strong>{item[active]}</p>
     <div className="cc-usability-decision"><div className="cc-usability-kicker">DESIGN DECISION</div><p>{item.decision}</p></div>
