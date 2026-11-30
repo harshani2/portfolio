@@ -38,3 +38,5 @@
 .cc-task-track { height: 8px; background: #eae3f6; border-radius: 100px; overflow: hidden; }
 .cc-task-track > div { height: 100%; background: var(--cc-accent,#5900e9); border-radius: inherit; }
 @media(max-width:600px) { .cc-test-metrics { gap: 10px; } .cc-test-metric { padding: 14px; } .cc-task-chart { padding: 16px; } }
+
+.cc-compare-frame[data-comparison="payment"] { aspect-ratio: 16/10; padding: 2%; }

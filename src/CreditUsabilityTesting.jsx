@@ -21,7 +21,7 @@ function Comparison({ item, index }) {
         {['before', 'after'].map(state => <button key={state} type="button" aria-pressed={active === state} onClick={() => setActive(state)}>{state.toUpperCase()}</button>)}
       </div>
     </div>
-    <div className="cc-compare-frame">
+    <div className="cc-compare-frame" data-comparison={item.id}>
       {missing[active] ? <div className="cc-compare-placeholder"><strong>{active === 'before' ? 'Before' : 'After'} screenshot</strong><small>Add {filename}</small></div> : <img key={active} src={`${base}${filename}`} alt={`${item.title} — ${active} design`} loading="lazy" onError={() => setMissing(old => ({ ...old, [active]: true }))} />}
     </div>
     <p className="cc-compare-caption" aria-live="polite"><strong>{active === 'before' ? 'Before: ' : 'After: '}</strong>{item[active]}</p>
